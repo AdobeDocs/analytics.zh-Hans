@@ -64,7 +64,7 @@ Web SDK使用[体验数据模型(XDM)](https://experienceleague.adobe.com/zh-han
 
 >[!CONTEXTUALHELP]
 >id="aa_upgradeassistant_xdmmapping_fieldgroups"
->title="字段组首选项"
+>title="字段组偏好设置"
 >abstract="选择升级助手在构建您的架构时首选的字段组类型。 标准字段组由 Adobe 定义。 自定义字段组由您的组织定义。"
 
 <!-- markdownlint-enable MD034 -->
