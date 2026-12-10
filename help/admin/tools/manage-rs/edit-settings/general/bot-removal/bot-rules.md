@@ -30,13 +30,11 @@ topic_v2:
     internal-label: Data collection
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 38cd05960c27b0bec0a713cb833907f4a658013e
+source-git-commit: 3212b6e570278c2c9143306303cf9e949bc2fd52
 workflow-type: tm+mt
-source-wordcount: 1699
+source-wordcount: '1731'
 ht-degree: 36%
-
 ---
-
 # 了解和配置机器人规则
 
 机器人规则允许您从报告包中移除由已知蜘蛛程序和机器人生成的流量。 删除机器人流量可更准确地衡量您网站上的用户活动。
@@ -49,7 +47,7 @@ ht-degree: 36%
 
 >[!NOTE]
 >
->Adobe Experience Platform Edge Network提供[机器人检测服务](https://experienceleague.adobe.com/docs/experience-platform/datastreams/bot-detection.html?lang=zh-Hans)，该服务将识别为来自机器人的点击标记为机器人点击。 Adobe Analytics中使用的机器人检测过程是单独的，不会引用通过Edge Network到达的数据中包含的机器人分数。 但是，两个系统使用相同的IAB机器人列表。
+>Adobe Experience Platform Edge Network提供了单独的[机器人检测服务](https://experienceleague.adobe.com/zh-hans/docs/experience-platform/datastreams/bot-detection)，用于为通过Edge Network发送的数据添加机器人分数。 通过Edge Network发送的Analytics数据会同时经过这两个系统，但Analytics机器人规则不使用机器人分数。 两个系统都可以使用IAB机器人列表，但它们的结果可能有所不同，因为数据流机器人检测也支持其自己的规则和基于信号的检测。 要在Analytics报表中使用机器人分数，请参阅[使用Edge Network机器人分数](/help/admin/tools/manage-rs/edit-settings/general/bot-removal/bot-removal.md#edge-bot-score)。
 
 ## 更新或上传机器人规则
 
@@ -60,7 +58,7 @@ ht-degree: 36%
 
 >[!BEGINSHADEBOX]
 
-请参阅![VideoCheckedOut](/help/assets/icons/VideoCheckedOut.svg) [为演示视频配置机器人规则](https://experienceleague.adobe.com/zh-hans/docs/analytics-learn/tutorials/administration/manage-report-suites/configure-bot-rules-in-analytics){target="_blank"}。
+请参阅![VideoCheckedOut](/help/assets/icons/VideoCheckedOut.svg) [为演示视频配置机器人规则](https://experienceleague.adobe.com/en/docs/analytics-learn/tutorials/administration/manage-report-suites/configure-bot-rules-in-analytics){target="_blank"}。
 
 >[!ENDSHADEBOX]
 
@@ -69,21 +67,21 @@ ht-degree: 36%
 
 1. 转到&#x200B;**[!UICONTROL Analytics]** > **[!UICONTROL 管理员]** > **[!UICONTROL 报表包]**。
 
-1. 选择要更新机器人规则的报表包，然后选择&#x200B;**[!UICONTROL 编辑设置]** > **[!UICONTROL 常规]** > **[!UICONTROL 机器人规则]**。
+1. Select要更新机器人规则的报表包，然后选择&#x200B;**[!UICONTROL 编辑设置]** > **[!UICONTROL 常规]** > **[!UICONTROL 机器人规则]**。
 
 1. 使用以下任意选项更新或上传报表包的机器人规则：
 
-   * 选择&#x200B;[!UICONTROL **启用IAB机器人过滤规则**]&#x200B;以删除IAB（国际Advertising局）的国际蜘蛛程序和机器人列表中的机器人，从而删除机器人流量。
+   * Select [!UICONTROL **启用IAB机器人过滤规则**]&#x200B;以删除IAB（国际Advertising局）的国际蜘蛛程序和机器人列表中的机器人，从而删除机器人流量。
 
      我们建议您至少选择此选项。
 
      有关详细信息，请参阅下面的[标准IAB机器人规则](#standard-iab-bot-rules)部分。
 
-   * 选择&#x200B;[!UICONTROL **添加规则**]&#x200B;以根据用户代理、IP地址或IP范围定义和添加自定义机器人规则。
+   * Select [!UICONTROL **添加规则**]&#x200B;以根据用户代理、IP地址或IP范围定义和添加自定义机器人规则。
 
      有关详细信息，请参阅下面的部分，[自定义机器人规则](#custom-bot-rules)。
 
-   * 在&#x200B;[!UICONTROL **选择要导入的CSV机器人文件**]&#x200B;区域旁边，选择&#x200B;[!UICONTROL **选择文件**]，然后选择用于定义机器人规则的CSV文件。
+   * 在要导入的&#x200B;[!UICONTROL **Select CSV机器人文件**]&#x200B;区域旁边，选择&#x200B;[!UICONTROL **选择文件**]，然后选择用于定义机器人规则的CSV文件。
 
      有关详细信息，请参阅下面的[上载机器人规则](#upload-bot-rules)部分。
 
@@ -173,11 +171,11 @@ Adobe 无法向客户提供详细的 IAB 机器人程序列表，但是您可以
 
    * **IP范围匹配**：使用“IP开头”和“IP结尾”列定义IP地址范围。 可使用通配符来匹配 IP 范围，例如 `10.10.10.*` 到 `10.10.20.*`。 “匹配规则”、“代理包含”和“代理排除”都必须为空。
 
-1. 在报表包管理器的“机器人规则”页面的&#x200B;[!UICONTROL **选择要导入的CSV机器人文件**]&#x200B;区域旁边，选择&#x200B;[!UICONTROL **选择文件**]，然后选择用于定义要导入的机器人规则的CSV文件。
+1. 在报表包管理器的“机器人规则”页面上，在要导入的&#x200B;[!UICONTROL **Select CSV机器人文件**]&#x200B;区域旁边，选择&#x200B;[!UICONTROL **选择文件**]，然后选择用于定义要导入的机器人规则的CSV文件。
 
-1. （可选）选中&#x200B;**[!UICONTROL 覆盖现有规则]**&#x200B;复选框可删除所有现有规则，并使用上载文件中定义的规则替换现有规则。
+1. （可选）Select的&#x200B;**[!UICONTROL 覆盖现有规则]**&#x200B;复选框可删除所有现有规则，并会使用上载文件中定义的规则替换现有规则。
 
-1. 选择&#x200B;[!UICONTROL **导入文件**]。
+1. Select [!UICONTROL **导入文件**]。
 
 1. 在&#x200B;[!UICONTROL **规则集**]&#x200B;区域，查看导入的规则。
 
@@ -189,9 +187,9 @@ Adobe 无法向客户提供详细的 IAB 机器人程序列表，但是您可以
 
 1. 转到&#x200B;**[!UICONTROL Analytics]** > **[!UICONTROL 管理员]** > **[!UICONTROL 报表包]**。
 
-1. 选择包含要导出的机器人规则的报表包，然后选择&#x200B;**[!UICONTROL 编辑设置]** > **[!UICONTROL 常规]** > **[!UICONTROL 机器人规则]**。
+1. Select包含要导出的机器人规则的报表包，然后选择&#x200B;**[!UICONTROL 编辑设置]** > **[!UICONTROL 常规]** > **[!UICONTROL 机器人规则]**。
 
-1. 选择&#x200B;**[!UICONTROL 导出机器人规则]**，然后将CSV文件保存到您的文件系统。
+1. Select **[!UICONTROL 导出机器人规则]**，然后将CSV文件保存到您的文件系统。
 
 ## 机器人规则对数据收集的影响 {#section_F01A3130E7A04A9993371CF26F6586F2}
 

@@ -30,10 +30,10 @@ topic_v2:
     internal-label: Data quality
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 0ba418a49e6a226540e0791f0138027566022d6f
+source-git-commit: 49d506c48f136a15587f0576edf7bd4032034722
 workflow-type: tm+mt
-source-wordcount: '778'
-ht-degree: 48%
+source-wordcount: '1083'
+ht-degree: 35%
 ---
 # 在 Adobe Analytics 中删除机器人
 
@@ -45,10 +45,26 @@ Adobe Analytics提供了多个用于从报表中删除机器人流量的选项�
 
 | 规则类型 | 描述 |
 |--- |--- |
-| 标准 IAB 机器人规则 | 选择&#x200B;**[!UICONTROL 启用 IAB 机器人过滤规则]**&#x200B;可使用 [IAB &#x200B;](https://www.iab.com/)的（国际广告局的）国际蜘蛛程序和机器人列表来删除机器人流量。 大多数客户至少都会选择此选项。 |
+| 标准 IAB 机器人规则 | 选择&#x200B;**[!UICONTROL 启用 IAB 机器人过滤规则]**&#x200B;可使用 [IAB ](https://www.iab.com/)的（国际广告局的）国际蜘蛛程序和机器人列表来删除机器人流量。 大多数客户至少都会选择此选项。 |
 | 自定义机器人规则 | 您可以根据用户代理、IP 地址或 IP 范围定义和添加自定义的机器人规则。 |
 
 有关详细信息，请参阅[了解和配置机器人规则](/help/admin/tools/manage-rs/edit-settings/general/bot-removal/bot-rules.md)。
+
+## 使用Edge Network机器人分数 {#edge-bot-score}
+
+如果您通过Adobe Experience Platform Edge Network将数据发送到Adobe Analytics，则还可以使用[数据流机器人检测](https://experienceleague.adobe.com/zh-hans/docs/experience-platform/datastreams/bot-detection)。 数据流机器人检测将`0`到`1`之间的机器人得分添加到每个事件，其中`0`表示该事件不被视为机器人流量。 根据您的数据流配置，得分可以包含小数值，这些小数值反映了Edge Network对事件来自机器人的置信度。
+
+通过Edge Network发送的Analytics数据同时通过这两个系统：数据流机器人检测添加机器人分数，然后Analytics应用报表包的[机器人规则](/help/admin/tools/manage-rs/edit-settings/general/bot-removal/bot-rules.md)。 Analytics机器人规则不使用机器人得分，因此得分不会自行从报表中删除任何数据。 由于Analytics机器人规则已删除与其匹配的点击，因此机器人得分对于这些规则未捕获的流量最有用，例如由基于信号的检测或数据流机器人检测规则标记的事件。 要在报表中使用机器人分数，请执行以下操作：
+
+1. 创建将上下文数据变量`a.x.botdetection.score`复制到eVar的[处理规则](/help/admin/tools/manage-rs/edit-settings/general/processing-rules/pr-overview.md)。 得分作为此上下文数据变量到达，因为`botDetection.score`不是Analytics自动映射的[XDM字段之一](/help/implement/aep-edge/xdm-var-mapping.md)。
+1. 在eVar的[设置](/help/admin/tools/manage-rs/edit-settings/conversion-var-admin/conversion-var-admin.md)中，将&#x200B;**[!UICONTROL 过期时间]**&#x200B;设置为&#x200B;**[!UICONTROL 点击]**，以便每个得分仅应用于它来自的事件。
+1. [生成一个区段](/help/components/segmentation/segmentation-workflow/seg-build.md)，该区段不包括您视为机器人流量的机器人得分值。 将该区段应用于您的Analysis Workspace项目，或在[虚拟报表包](/help/components/vrs/vrs-about.md)中使用它以从所有报表中删除该流量。
+
+>[!TIP]
+>
+>eVar值为文本，因此区段无法以数字形式比较机器人分数。 请改用文本运算符，如&#x200B;**[!UICONTROL 等于]** `1`或&#x200B;**[!UICONTROL 开头为]** `0.9`。
+
+要报告匹配的机器人或规则的名称，请将`a.x.botdetection.name`映射到第二个eVar。
 
 ## 使用 Adobe 工具组合
 
@@ -56,7 +72,7 @@ Adobe Analytics提供了多个用于从报表中删除机器人流量的选项�
 
 ### 步骤1：将访客的ECID传递到新声明的ID {#step-1-pass-your-visitors-experience-cloud-id-into-a-new-declared-id}
 
-要开始，请在 [People Core Service](https://experienceleague.adobe.com/docs/core-services/interface/audiences/audience-library.html?lang=zh-hans) 中创建新声明的 ID。 将访客的ECID传递到此新声明的ID中，这可以使用Adobe Experience Platform[&#128279;](https://experienceleague.adobe.com/docs/experience-platform/tags/extensions/adobe/id-service/overview.html?lang=zh-Hans)中的标记快速轻松地完成。 我们使用名称“ECID”作为声明的 ID。
+要开始，请在 [People Core Service](https://experienceleague.adobe.com/docs/core-services/interface/audiences/audience-library.html?lang=zh-hans) 中创建新声明的 ID。 将访客的ECID传递到此新声明的ID中，这可以使用Adobe Experience Platform](https://experienceleague.adobe.com/docs/experience-platform/tags/extensions/adobe/id-service/overview.html?lang=zh-Hans)中的[标记快速轻松地完成。 我们使用名称“ECID”作为声明的 ID。
 
 ![](/help/admin/tools/manage-rs/edit-settings/general/bot-removal/assets/bot-cust-attr-setup.png)
 
@@ -111,7 +127,7 @@ Data Warehouse 报表到达之后，您就有了必须从历史数据中筛选�
 
 >[!MORELIKETHIS]
 >
->* [更好的机器人阻止（第1部分）：基本知识](https://experienceleaguecommunities.adobe.com/t5/adobe-analytics-blogs/better-bot-blocking-part-1-the-basics/ba-p/715839?profile.language=zh-Hans)
->* [更好的机器人阻止（第2部分）：识别机器人并利用CIDR](https://experienceleaguecommunities.adobe.com/t5/adobe-analytics-blogs/better-bot-blocking-part-2-identifying-bots-and-leveraging-cidr/ba-p/722132?profile.language=zh-Hans)
->* [更好的机器人阻止（第3部分）：点击调控器](https://experienceleaguecommunities.adobe.com/t5/adobe-analytics-blogs/better-bot-blocking-part-3-the-hit-governor/ba-p/727051?profile.language=zh-Hans)
+>* [更好的机器人阻止（第1部分）：基本知识](https://experienceleaguecommunities.adobe.com/t5/adobe-analytics-blogs/better-bot-blocking-part-1-the-basics/ba-p/715839)
+>* [更好的机器人阻止（第2部分）：识别机器人并利用CIDR](https://experienceleaguecommunities.adobe.com/t5/adobe-analytics-blogs/better-bot-blocking-part-2-identifying-bots-and-leveraging-cidr/ba-p/722132)
+>* [更好的机器人阻止（第3部分）：点击调控器](https://experienceleaguecommunities.adobe.com/t5/adobe-analytics-blogs/better-bot-blocking-part-3-the-hit-governor/ba-p/727051)
 
