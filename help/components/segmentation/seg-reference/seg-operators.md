@@ -22,10 +22,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 9a50beeb0aa51cf9f4baf212566947c14029ce8e
+source-git-commit: 8dce245353a4eb225fcfab4e10bbb48ff68d77af
 workflow-type: tm+mt
-source-wordcount: '1213'
-ht-degree: 30%
+source-wordcount: '1387'
+ht-degree: 27%
 ---
 # 区段的比较运算符
 
@@ -49,6 +49,18 @@ ht-degree: 30%
 
 * 区段规则&#x200B;**[!UICONTROL 页面名称]** **[!UICONTROL 匹配]** `* product`将匹配上述页面名称。
 * 但是，规则&#x200B;**[!UICONTROL 页面名称]** **[!UICONTROL 匹配]** `My \* product`仅与页面名称&#x200B;*My*&#x200B;产品*匹配。
+
+## 段值中的空格 {#spaces}
+
+{{release-limited-testing-section}}
+
+区段将空格视为您输入的值的一部分。 这包括值的开头、中间或结尾的空格。
+
+* **值开头或结尾的空格**：值开头或结尾的空格会更改值匹配的内容。 例如，假设您的应用程序ID维度包含值`MyApp 1.4.2`和`MyApp 2.21.0`，并且您要排除所有版本1版本：
+  * **[!UICONTROL 应用程序ID]** **[!UICONTROL 不包含]** ` 1.` （空格后跟`1.`）不包含`MyApp 1.4.2`，但保留`MyApp 2.21.0`。
+  * **[!UICONTROL 应用程序ID]** **[!UICONTROL 不包含]** `1.`（没有空格）不包括这两个值，因为`2.21.0`还包含`1.`。
+* **单词之间的空格**： **[!UICONTROL contains]**&#x200B;运算符计算整个值，包括单词之间的空格。 例如，**[!UICONTROL Page Name]** **[!UICONTROL 包含]** `post office`与&#x200B;*邮局时间*&#x200B;匹配，但不匹配&#x200B;*发表评论*&#x200B;或&#x200B;*邮局位置*。 要匹配包含多个单词中任意单词的项，请使用&#x200B;**[!UICONTROL 包含任意]**。
+* **只包含空格的值**：与任何其他值一样，只包含空格的值也会被计算。 例如，**[!UICONTROL Page Name]** **[!UICONTROL 包含]**&#x200B;单个空格与包含空格的任意页面名称匹配。
 
 ## 标准运算符
 
@@ -98,6 +110,6 @@ ht-degree: 30%
 
 >[!BEGINSHADEBOX]
 
-观看演示视频的![VideoCheckedOut](/help/assets/icons/VideoCheckedOut.svg) [不同的维度计数](https://experienceleague.adobe.com/zh-hans/docs/analytics-learn/tutorials/components/segmentation/segmentation-on-distinct-dimension-counts){target="_blank"}。
+观看演示视频的![VideoCheckedOut](/help/assets/icons/VideoCheckedOut.svg) [不同的维度计数](https://experienceleague.adobe.com/en/docs/analytics-learn/tutorials/components/segmentation/segmentation-on-distinct-dimension-counts){target="_blank"}。
 
 >[!ENDSHADEBOX]
